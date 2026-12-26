@@ -311,6 +311,10 @@ const SPECS={
 'Airbus A350F':{L:70.8,W:64.8,H:17.05,R:8700,S:null,E:2,M:'0.85'},
 'Airbus A321P2F':{L:44.5,W:35.8,H:11.8,R:4200,S:null,E:2,M:'0.78'}
 };
+/* 保留首页四张重点机型卡片使用的旧 data-spec 标识。 */
+SPECS['A380-800']=SPECS['Airbus A380-800'];
+SPECS['747-8i']=SPECS['Boeing 747-8i'];
+SPECS['A350-1000']=SPECS['Airbus A350-1000'];
 let spec=null;
 function renderSpec(){
  if(!spec||!SPECS[spec])return;
