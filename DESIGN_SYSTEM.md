@@ -4,7 +4,7 @@
 
 THALVER uses a quiet, precise aviation identity built around deep navy, cool white, glacier blue and cyan. The declared brand reference is HSV `192 / 75 / 100` (approximately `#40D9FF`). The interface also uses the established `#7F9DFF` and `#9BE8F4` accents for contrast and hierarchy. The Stellar Sky Alliance keeps its supplied blue and black logo unchanged and remains visually distinct from THALVER.
 
-The site represents a fictional aviation project. Fleet, member, airport and membership content must remain clearly identified as virtual world-building.
+The site represents a fictional aviation project. Fleet model names, member, airport and membership content must remain clearly identified as virtual world-building. Public fleet pages must list civil aircraft model names only; do not publish fleet counts, airline allocations, or special/military aircraft data.
 
 ## Color tokens
 
