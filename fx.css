@@ -1,0 +1,16 @@
+/* THALVER · 体验增强样式 */
+#fx-prog{position:fixed;left:0;top:0;height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#40D9FF,#7aa8ff);z-index:9999;pointer-events:none;will-change:transform}
+.fx-top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(10,16,34,.72);color:#e8eeff;display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s,border-color .2s;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);z-index:90}
+.fx-top.on{opacity:1;transform:none;pointer-events:auto}
+.fx-top:hover{background:rgba(64,217,255,.2);border-color:#40D9FF}
+.fx-top:focus-visible{outline:2px solid #40D9FF;outline-offset:3px}
+/* 客舱：视差与光影 */
+.cab-stage{position:relative;--px:0px;--py:0px}
+.cab-stage svg{transform:translate3d(var(--px),var(--py),0) scale(1.04);transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.cab-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.07) 50%,transparent 60%);background-size:250% 100%;animation:fxSheen 9s ease-in-out infinite}
+.cab-stage::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(2,6,18,.45))}
+@keyframes fxSheen{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+/* 座位选中的脉冲 */
+.sm-seat.on rect{animation:fxSeat 1.6s ease-out 1}
+@keyframes fxSeat{0%{filter:drop-shadow(0 0 0 rgba(64,217,255,.9))}100%{filter:drop-shadow(0 0 10px rgba(64,217,255,0))}}
+@media (prefers-reduced-motion:reduce){.cab-stage::after,.sm-seat.on rect{animation:none}.cab-stage svg{transform:none;transition:none}.fx-top{transition:none}}

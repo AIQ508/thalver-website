@@ -1,0 +1,78 @@
+/* 机型绘图样式（art.js 生成的 SVG）。颜色由 CSS 变量控制，深色与浅色页面都可使用。 */
+.ac-svg{display:block;width:100%;height:auto;overflow:visible}
+.ac-svg .ac-fus,.ac-svg .ac-wing,.ac-svg .ac-eng,.ac-svg .ac-pylon{stroke:rgba(35,48,84,.5);stroke-width:1;stroke-linejoin:round}
+.ac-svg .ac-outline{fill:none;stroke:rgba(35,48,84,.55);stroke-width:1.1;stroke-linejoin:round}
+.ac-svg .ac-fin{stroke:rgba(20,28,60,.45);stroke-width:1;stroke-linejoin:round}
+.ac-svg .ac-far{opacity:.8}
+.ac-svg .ac-pylon{fill:#c9d3e6}
+.ac-svg .ac-inlet{fill:#10172e;stroke:none}
+.ac-svg .ac-hub{fill:#3b4766;stroke:none}
+.ac-svg .ac-core{fill:#56627f;stroke:rgba(20,28,60,.5);stroke-width:.6}
+.ac-svg .ac-seam{fill:none;stroke:rgba(35,48,84,.4);stroke-width:.9}
+.ac-svg .ac-win{fill:#16203c;stroke:rgba(255,255,255,.18);stroke-width:.6}
+.ac-svg .ac-glass{stroke-linejoin:round}
+.ac-svg .ac-pitot{stroke:#5b6785;stroke-width:1.2;fill:none;stroke-linecap:round}
+.ac-svg .ac-windows path{fill:none;stroke:#2f3e66;stroke-width:2.3;stroke-linecap:round;stroke-dasharray:.1 5}
+.ac-svg .ac-doors rect{fill:none;stroke:rgba(35,48,84,.4);stroke-width:.8}
+.ac-svg .ac-panel path{fill:none;stroke:rgba(35,48,84,.28);stroke-width:.8}
+.ac-svg .ac-tipdev{fill:#d4dcec;stroke:rgba(35,48,84,.45);stroke-width:.8}
+.ac-svg .ac-gear circle{fill:#141b33;stroke:none}
+.ac-svg .ac-gear .ac-hubcap{fill:#8d9ab8}
+.ac-svg .ac-strut{fill:none;stroke:#566283;stroke-width:2.2;stroke-linecap:round}
+.ac-svg .ac-shadow{fill:rgba(0,0,0,.32);filter:none}
+.ac-svg .ac-name{font:600 10px "Avenir Next","Helvetica Neue","Segoe UI",Arial,sans-serif;letter-spacing:.06em}
+.ac-svg .ac-logo{filter:none}
+.ac-svg .ac-fincap{stroke:none}
+.ac-svg .ac-cmp-wing,.ac-svg .ac-cmp-fus{fill:rgba(160,185,235,.16);stroke:rgba(190,210,250,.45);stroke-width:1}
+.ac-svg .ac-cmp-row.on .ac-cmp-wing,.ac-svg .ac-cmp-row.on .ac-cmp-fus{fill:rgba(64,217,255,.35);stroke:#40d9ff}
+.ac-svg .ac-cmp-t{font:600 12px system-ui,sans-serif;fill:rgba(210,224,250,.8)}
+.ac-svg .ac-cmp-row.on .ac-cmp-t{fill:#40d9ff}
+/* 驾驶舱玻璃（V13.2）：深色边框 + 天空反射 + 高光 */
+.ac-svg .ac-gframe{stroke:#262e4a;stroke-width:1.7;stroke-linejoin:round;paint-order:stroke}
+.ac-svg .ac-gloss{fill:#fff;opacity:.08}
+.ac-svg .ac-gloss2{display:none}
+.ac-svg .ac-gsill{stroke:rgba(255,255,255,.28);stroke-width:.7;fill:none}
+.ac-svg .ac-wiper{stroke:#0d1226;stroke-width:1.1;stroke-linecap:round;fill:none;opacity:.8}
+.ac-svg .ac-mask{fill:#070b18;stroke:#1a2240;stroke-width:1;stroke-linejoin:round}
+.ac-svg .ac-aoa{fill:#c6d0e4;stroke:#6b789a;stroke-width:.6}
+.ac-svg .ac-visor{fill:#d5dcec;stroke:rgba(35,48,84,.5);stroke-width:.7}
+/* 发动机人字形锯齿、航行灯与防撞灯（仅完整动效模式闪烁） */
+.ac-svg .ac-chev{fill:#6b7898;stroke:none}
+.ac-svg .ac-nav-r{fill:#ff4a4a}
+.ac-svg .ac-strobe{fill:#fff;opacity:.0}
+.ac-svg .ac-beacon{fill:#ff3b3b;opacity:0}
+.ac-svg .ac-landl{fill:#fff7d6;opacity:0}
+.motion .ac-svg .ac-strobe{animation:acStrobe 1.9s steps(1) infinite}
+.motion .ac-svg .ac-beacon{animation:acBeacon 1.6s ease-in-out infinite}
+.motion .ac-svg .ac-landl{opacity:.9;filter:drop-shadow(0 0 3px #fff7d6)}
+@keyframes acStrobe{0%{opacity:1}6%{opacity:0}16%{opacity:1}22%{opacity:0}100%{opacity:0}}
+@keyframes acBeacon{0%,100%{opacity:0}50%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){.ac-svg .ac-strobe,.ac-svg .ac-beacon{animation:none}}
+.ac-svg .ac-jet-body,.ac-svg .ac-jet-fin{stroke:rgba(20,28,45,.6);stroke-width:1.4;stroke-linejoin:round}
+.ac-svg .ac-jet-d{fill:#2c374d;stroke:none}
+.ac-svg .ac-jet-n{fill:#1f2636;stroke:none}
+.ac-svg .ac-jet-frame{fill:none;stroke:#242d44;stroke-width:3;stroke-linecap:round}
+.ac-svg.ac-jet .ac-gframe{stroke-width:2}
+.jet-art{margin:-4px -6px 8px}.jet-art svg{width:100%;height:auto}
+/* A350 驾驶舱（按照片提取）：药丸形黑色面罩 + 蓝黑玻璃 + 细亮边 */
+.ac-svg .ac-mask2{fill:#05080f;stroke:rgba(255,255,255,.35);stroke-width:.5}
+.ac-svg .ac-pane{paint-order:stroke;stroke:rgba(150,170,195,.5);stroke-width:.35;stroke-linejoin:round}
+.ac-svg .ac-port{fill:#39425a}
+.ac-svg .ac-post{stroke:#05080f;stroke-width:1.4;fill:none}
+.ac-svg .ac-port2{fill:#dfe5ef;stroke:#9a4a44;stroke-width:.5;stroke-dasharray:1.6 1.2}
+.ac-svg .ac-radome{fill:none;stroke:rgba(35,48,84,.2);stroke-width:.6}
+.ac-svg.ac-front .ac-fus{stroke:rgba(35,48,84,.4)}
+.front-view{max-width:520px;margin:0 auto}.front-view svg{width:100%;height:auto}
+
+.ac-svg .ac-frame{fill:#0a111c;stroke:#0a111c;stroke-width:.8;stroke-linejoin:round}
+.ac-svg .ac-sheen{stroke:none;pointer-events:none}
+.ac-svg .ac-mask3{fill:#05080f;stroke:#05080f;stroke-width:2.4;stroke-linejoin:round}
+.ac-svg .ac-pane{stroke:rgba(190,205,222,.75);stroke-width:.4}
+.ac-svg .ac-mask3{stroke-width:.5}
+.ac-svg .ac-pane.ac-pane7{stroke:#0d1522;stroke-width:.7;paint-order:normal}
+.ac-frame2{fill:none;stroke:#b9c4d6;stroke-width:.9;stroke-linejoin:round}
+
+.ac-svg .ac-mframe{fill:none;stroke:#aab4c4;stroke-opacity:.38;stroke-linejoin:round}
+.ac-svg .ac-pane.ac-soft{stroke:rgba(150,165,185,.3);stroke-width:.3}
+.ac-svg .ac-mframe{stroke-opacity:.26}
+.ac-svg .ac-wiper.ac-wthin{stroke-width:.45;opacity:.7}
