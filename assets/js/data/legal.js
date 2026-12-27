@@ -198,8 +198,8 @@ TH.data.legal={
 [
 "第三方名称与商标",
 "Third-party names and marks",
-"Airbus、Boeing、Concorde、COMAC、Embraer、Lockheed Martin、Sukhoi 等名称、机型代号，以及机场名称与代码，归各自权利人所有，在此仅作识别和说明。",
-"Names such as Airbus, Boeing, Concorde, COMAC, Embraer, Lockheed Martin and Sukhoi, aircraft designations, and airport names and codes belong to their owners and are used only for identification."
+"Airbus、Boeing、Concorde、COMAC、Embraer 等名称、机型代号，以及机场名称与代码，归各自权利人所有，在此仅作识别和说明。",
+"Names such as Airbus, Boeing, Concorde, COMAC, Embraer, aircraft designations, and airport names and codes belong to their owners and are used only for identification."
 ],
 [
 "地图与地理数据",

@@ -8,7 +8,7 @@
 window.TH = window.TH || {}; TH.data = TH.data || {};
 TH.data.alliance = {
   zh: '星天联盟', en: 'STELLAR SKY ALLIANCE', slogan: 'We belong to the Starry!',
-  logo: 'assets/logos/stellar-sky-alliance.png',
+  logo: 'assets/logos/stellar-sky-alliance.jpg',
   blue: '#1045b8',
   members: [
     { id: 'zgbf',  zh: '中国北方航空', py: 'Zhongguo Beifang Hangkong' },
