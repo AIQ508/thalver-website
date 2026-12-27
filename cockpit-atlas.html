@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Thalver cockpit atlas</title>
+<link rel="stylesheet" href="assets/css/base.css"><link rel="stylesheet" href="assets/css/art.css">
+<style>
+body{background:#dfe8f5;color:#16203a;font:14px/1.5 system-ui,sans-serif;margin:0;padding:20px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:22px 0 8px}p.n{margin:0 0 12px;color:#44506e;font-size:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 14px}
+.bar select,.bar button{font:inherit;padding:6px 10px;border-radius:8px;border:1px solid #9fb3d6;background:#f3f7fd;color:#16203a;cursor:pointer}
+.bar button.on{background:#3c5ee0;color:#fff;border-color:#3c5ee0}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.c{background:#cfdcf0;border-radius:10px;overflow:hidden;position:relative}
+.c b{position:absolute;left:10px;top:8px;font-size:12px}.c i{position:absolute;left:10px;bottom:6px;font-size:10px;color:#44506e;font-style:normal}
+.c svg{display:block;width:100%;height:auto}
+.c a{cursor:pointer}
+.one{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.one .p{background:#cfdcf0;border-radius:12px;overflow:hidden;position:relative}
+.one .p h3{position:absolute;left:12px;top:8px;margin:0;font-size:12px;font-weight:600;z-index:1}
+.one .p .dl{position:absolute;right:10px;top:6px;font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid #8ea3c9;background:#f3f7fd;cursor:pointer;z-index:1}
+.one .p svg{display:block;width:100%;height:auto;max-height:520px}
+.one .p .na{padding:60px 20px;text-align:center;color:#44506e;font-size:13px}
+.one .p small{position:absolute;left:12px;bottom:6px;font-size:10px;color:#44506e}
+.meta{margin:10px 0;font-size:12px;color:#44506e}
+@media(max-width:760px){.one{grid-template-columns:1fr}}
+</style></head><body>
+<h1>THALVER · 驾驶舱图册 / Cockpit atlas</h1>
+<p class="n">示意图。正视 / 侧视 / 俯视 / 风挡放大均由同一机型的 TH.art 数据生成（front()/side()/top()）；尚未按新标准校准的机型没有正视图，页面会如实标注。窗格外形为按照片与线稿估读，未经核验处见 CHANGELOG。</p>
+<div class="bar"><label>机型 <select id="sel"></select></label><button id="vOne" class="on">单机 / Single</button><button id="vAll">总览 / Overview</button></div>
+<div id="o"></div>
+<script src="assets/js/core.js"></script><script src="assets/js/data/airlines.js"></script><script src="assets/js/data/fleet.js"></script><script src="assets/js/art.js"></script>
+<script>
+(function () {
+  var TH = window.TH, o = document.getElementById('o'), sel = document.getElementById('sel'), vOne = document.getElementById('vOne'), vAll = document.getElementById('vAll');
+  var OPT = { c1: '#3c5ee0', c2: '#592ec7', name: 'THALVER' };
+  var fleet = TH.data.fleet, mode = 'one', cur = fleet[0].id;
+  var CSS = '';
+  try { Array.prototype.forEach.call(document.styleSheets, function (ss) { if (ss.href && /art\.css/.test(ss.href)) Array.prototype.forEach.call(ss.cssRules, function (r) { CSS += r.cssText + ' '; }); }); } catch (e) { CSS = ''; }
+  if (!CSS) { try { var x = new XMLHttpRequest(); x.open('GET', 'assets/css/art.css', false); x.send(); CSS = (x.status === 200 || x.status === 0) ? x.responseText : ''; } catch (e2) { CSS = ''; } }
+
+  if (!CSS) { var w = document.createElement('p'); w.className = 'n'; w.textContent = '提示：以 file:// 本地方式打开时浏览器不允许读取样式表，导出的 SVG 将不含样式；请通过 http(s)（如 GitHub Pages）打开后再导出。'; document.body.insertBefore(w, document.getElementById('o')); }
+  fleet.forEach(function (f) { var op = document.createElement('option'); op.value = f.id; op.textContent = f.id + (f.cat === 'cargo' ? ' · 货机' : ''); sel.appendChild(op); });
+
+  function mount(svgStr) { var d = document.createElement('div'); d.style.cssText = 'position:absolute;left:-9999px;top:0;width:1200px'; d.innerHTML = svgStr; document.body.appendChild(d); return d; }
+  function bboxOf(root, sel2) {
+    var els = root.querySelectorAll(sel2), x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9, i, b;
+    for (i = 0; i < els.length; i++) { try { b = els[i].getBBox(); } catch (e) { continue; } if (!b.width) continue; x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); }
+    return x1 < x0 ? null : { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  }
+  function crop(svgStr, selector, padL, padR, padT, padB, ratio) {
+    var host = mount(svgStr), svg = host.firstChild, b = bboxOf(svg, selector);
+    if (b) {
+      var x = b.x - padL, y = b.y - padT, w = b.w + padL + padR, h = b.h + padT + padB;
+      if (ratio) { var want = w / ratio; if (want > h) { y -= (want - h) / 2; h = want; } else { var ww = h * ratio; x -= (ww - w) / 2; w = ww; } }
+      svg.setAttribute('viewBox', [x, y, w, h].map(function (v) { return v.toFixed(1); }).join(' '));
+    }
+    var out = host.innerHTML; document.body.removeChild(host); return out;
+  }
+  function withCss(svgStr) { return svgStr.replace('>', '><style>' + CSS.replace(/\n/g, ' ') + '</style>'); }
+  function dl(name, svgStr) {
+    var blob = new Blob([withCss(svgStr)], { type: 'image/svg+xml' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = name + '.svg'; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(function () { URL.revokeObjectURL(a.href); }, 500);
+  }
+  var tag = function (s) { return s.replace(/[^\w]+/g, '_'); };
+
+  function views(f) {
+    var o2 = Object.assign({ label: f.id }, OPT), side = TH.art.side(f, o2), top = TH.art.top(f, o2), front = TH.art.front(f, o2) || '';
+    var hasFront = !!front;
+    var sideNose = crop(side, '.ac-cockpit', 60, 90, 60, 80, 1.5);
+    var topNose = (function () {
+      var host = mount(top), svg = host.firstChild, vb = svg.getAttribute('viewBox').split(' ').map(Number), D = f.D * 10, w = Math.min(vb[2], D * 3.4);
+      svg.setAttribute('viewBox', [0, vb[3] / 2 - D * 0.75, w, D * 1.5].join(' ')); var s2 = host.innerHTML; document.body.removeChild(host); return s2;
+    })();
+    var zoom, zoomNote;
+    if (hasFront) { zoom = crop(front, '.ac-pane', 14, 14, 12, 12, 2.4); zoomNote = '正视风挡放大 / front windshield'; }
+    else { zoom = crop(side, '.ac-cockpit', 14, 14, 12, 12, 2.4); zoomNote = '侧视驾驶舱放大（该机型暂无正视图）'; }
+    return { side: side, top: top, front: front, sideNose: sideNose, topNose: topNose, zoom: zoom, zoomNote: zoomNote, hasFront: hasFront };
+  }
+
+  function panel(title, svg, fname, sub, naText) {
+    var p = document.createElement('div'); p.className = 'p';
+    p.innerHTML = '<h3>' + title + '</h3>' + (svg ? '<button class="dl" type="button">SVG ↓</button>' + svg : '<div class="na">' + naText + '</div>') + (sub ? '<small>' + sub + '</small>' : '');
+    var b = p.querySelector('.dl'); if (b) b.addEventListener('click', function () { dl(fname, svg); });
+    return p;
+  }
+  function renderOne() {
+    var f = fleet.filter(function (x) { return x.id === cur; })[0]; o.innerHTML = '';
+    var v = views(f), grid = document.createElement('div'); grid.className = 'one';
+    var meta = document.createElement('div'); meta.className = 'meta';
+    meta.textContent = f.id + ' · art = ' + f.art + ' · D ' + f.D + ' m · ' + (v.hasFront ? '已按新标准校准（三视图共用同一风挡数据）' : '旧画法：仅侧视/俯视，未提供正视图');
+    o.appendChild(meta);
+    grid.appendChild(panel('侧视（机头）', v.sideNose, tag(f.id) + '_side_nose', '', ''));
+    grid.appendChild(panel('正视', v.front ? v.front : '', tag(f.id) + '_front', '', '该机型尚未按新标准校准，没有正视图'));
+    grid.appendChild(panel('俯视（机头）', v.topNose, tag(f.id) + '_top_nose', '', ''));
+    grid.appendChild(panel('风挡放大', v.zoom, tag(f.id) + '_windshield', v.zoomNote, ''));
+    o.appendChild(grid);
+    var full = document.createElement('div'); full.style.marginTop = '12px';
+    full.appendChild(panel('整机侧视（完整）', v.side, tag(f.id) + '_side', '', ''));
+    full.firstChild.style.borderRadius = '12px'; o.appendChild(full);
+  }
+  function renderAll() {
+    o.innerHTML = '';
+    var groups = {};
+    fleet.forEach(function (f) { (groups[f.mk] = groups[f.mk] || []).push(f); });
+    Object.keys(groups).forEach(function (k) {
+      var h = document.createElement('h2'); h.textContent = k; o.appendChild(h);
+      var g = document.createElement('div'); g.className = 'g';
+      groups[k].forEach(function (f) {
+        var s = crop(TH.art.side(f, Object.assign({ label: f.id }, OPT)), '.ac-cockpit', 60, 90, 60, 80, 1.5), c = document.createElement('div'); c.className = 'c';
+        c.innerHTML = s + '<b>' + f.id + '</b><i>' + f.art + (f.cat === 'cargo' ? ' · 货机' : '') + (TH.art.front(f, OPT) ? ' · 已校准' : ' · 旧画法') + '</i>';
+        c.firstChild.style.cursor = 'pointer'; c.addEventListener('click', function () { go(f.id, 'one'); });
+        g.appendChild(c);
+      });
+      o.appendChild(g);
+    });
+  }
+  function go(id, m) { if (id) cur = id; if (m) mode = m; sel.value = cur; vOne.className = mode === 'one' ? 'on' : ''; vAll.className = mode === 'all' ? 'on' : ''; try { history.replaceState(null, '', '#' + encodeURIComponent(cur) + (mode === 'all' ? '!all' : '')); } catch (e) {} mode === 'one' ? renderOne() : renderAll(); }
+  sel.addEventListener('change', function () { go(sel.value, 'one'); });
+  vOne.addEventListener('click', function () { go(null, 'one'); }); vAll.addEventListener('click', function () { go(null, 'all'); });
+  var hs = decodeURIComponent((location.hash || '').slice(1)), m0 = /!all$/.test(hs) ? 'all' : 'one'; hs = hs.replace(/!all$/, '');
+  go(fleet.some(function (x) { return x.id === hs; }) ? hs : cur, m0);
+})();
+</script></body></html>

@@ -42,6 +42,7 @@ Alliance pages use the original logo image on a white field so its original colo
 
 - Buttons: high-contrast gradient primary action, transparent outlined secondary action, pill radius, visible keyboard focus.
 - Filters: outlined pill buttons with `aria-pressed` and a visible active state.
+- Fleet directory: civil aircraft model names only; no unit counts or airline assignment figures.
 - Tables: right-aligned numeric values, left-aligned model names, horizontal scrolling on narrow screens.
 - Forms: dark surface, clear labels, visible focus border, and a full-width mobile layout.
 - Dialogs: native `<dialog>` with labelled heading and an explicit close action.
