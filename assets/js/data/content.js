@@ -4,8 +4,8 @@
 window.TH = window.TH || {}; TH.data = TH.data || {};
 
 TH.data.mail = 'Contact@thalver.xyz';
-TH.data.version = 'V13';
-TH.data.updated = '2026-12-06';
+TH.data.version = 'V13.5K';
+TH.data.updated = '2026-12-28';
 
 /* ---------- 区域 ---------- */
 TH.data.regions = [
