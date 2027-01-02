@@ -25,3 +25,4 @@
 - 公共联系邮箱：Contact@thalver.xyz。
 
 更新记录见 `CHANGELOG.md`。
+Cloudflare Workers deployment integration verified.
